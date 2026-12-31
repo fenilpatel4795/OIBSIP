@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Page metadata and links to the converter's stylesheet and script. -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Convert temperatures between Celsius, Fahrenheit, and Kelvin with instant validation.">
+  <meta name="theme-color" content="#f3f5f9">
+  <title>Temperature Converter | Thermo</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- Brand header and short description of the tool. -->
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Thermo home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M14 14.76V5a3 3 0 0 0-6 0v9.76a5 5 0 1 0 6 0Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M11 11v7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span>thermo<span class="brand-period">.</span></span>
+    </a>
+    <span class="header-note"><span class="header-note-dot" aria-hidden="true"></span> A simple tool for everyday science</span>
+  </header>
+
+  <main class="page-content">
+    <!-- Main introduction and page heading. -->
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">TEMPERATURE CONVERTER</p>
+      <h1 id="page-title">A little clarity<br class="desktop-break"> on the <span>degrees.</span></h1>
+      <p class="intro-copy">Convert between Celsius, Fahrenheit, and Kelvin in a moment.</p>
+    </section>
+
+    <!-- Converter layout: input form on the left and converted values on the right. -->
+    <section class="converter-card" aria-label="Temperature conversion">
+      <div class="input-panel">
+        <div class="panel-heading">
+          <span class="step-number" aria-hidden="true">01</span>
+          <div>
+            <h2>Enter a temperature</h2>
+            <p>Choose a value and its unit to get started.</p>
+          </div>
+        </div>
+
+        <!-- Temperature input, unit selection, validation feedback, and submit button. -->
+        <form id="converter-form" novalidate>
+          <div class="field-group">
+            <label for="temperature">Temperature value</label>
+            <div class="input-wrap">
+              <input
+                id="temperature"
+                name="temperature"
+                type="text"
+                inputmode="decimal"
+                autocomplete="off"
+                placeholder="e.g. 24.5"
+                aria-describedby="temperature-help temperature-error"
+                aria-invalid="false"
+              >
+              <span class="input-suffix" aria-hidden="true">VALUE</span>
+            </div>
+            <p class="field-help" id="temperature-help">Decimals and negative values are supported.</p>
+            <p class="field-error" id="temperature-error" aria-live="polite" hidden></p>
+          </div>
+
+          <div class="field-group unit-group">
+            <label for="input-unit">Input unit</label>
+            <div class="select-wrap">
+              <select id="input-unit" name="input-unit" aria-describedby="unit-help">
+                <option value="celsius">Celsius (°C)</option>
+                <option value="fahrenheit">Fahrenheit (°F)</option>
+                <option value="kelvin">Kelvin (K)</option>
+              </select>
+              <svg class="select-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <p class="field-help" id="unit-help">All three units are shown below.</p>
+          </div>
+
+          <button class="convert-button" type="submit">
+            <span>Convert temperature</span>
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite" hidden></p>
+        </form>
+      </div>
+
+      <div class="results-panel">
+        <div class="results-heading">
+          <div class="panel-heading">
+            <span class="step-number" aria-hidden="true">02</span>
+            <div>
+              <h2>Your results</h2>
+              <p id="result-caption">Enter a value to see the conversion.</p>
+            </div>
+          </div>
+          <span class="results-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M7 7h13m0 0-4-4m4 4-4 4M17 17H4m0 0 4 4m-4-4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </div>
+
+        <!-- Simultaneous converted values for all three temperature scales. -->
+        <div class="result-list" aria-live="polite" aria-atomic="true">
+          <article class="result-card result-celsius">
+            <span class="result-unit">CELSIUS</span>
+            <p class="result-value"><output id="result-celsius">—</output><span class="result-symbol">°C</span></p>
+          </article>
+          <article class="result-card result-fahrenheit">
+            <span class="result-unit">FAHRENHEIT</span>
+            <p class="result-value"><output id="result-fahrenheit">—</output><span class="result-symbol">°F</span></p>
+          </article>
+          <article class="result-card result-kelvin">
+            <span class="result-unit">KELVIN</span>
+            <p class="result-value"><output id="result-kelvin">—</output><span class="result-symbol">K</span></p>
+          </article>
+        </div>
+
+        <!-- Explain the absolute-zero limit handled by the input validation. -->
+        <p class="absolute-zero-note">
+          <span class="note-icon" aria-hidden="true">i</span>
+          Values below absolute zero cannot be converted.
+        </p>
+      </div>
+    </section>
+
+    <!-- Small page footer with the supported temperature units. -->
+    <footer class="page-footer">
+      <span>Made for a more measurable world.</span>
+      <span class="footer-units">°C <span aria-hidden="true">·</span> °F <span aria-hidden="true">·</span> K</span>
+    </footer>
+  </main>
+</body>
+</html>
