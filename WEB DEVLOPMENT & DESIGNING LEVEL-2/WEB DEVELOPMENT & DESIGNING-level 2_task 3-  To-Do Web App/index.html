@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- App metadata, styling, and the React libraries used by the task manager. -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A focused web-development workspace for organizing features, fixes, and daily coding tasks.">
+  <meta name="theme-color" content="#f3f5f8">
+  <title>Devday | Web development task manager</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer crossorigin src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+  <script defer crossorigin src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <!-- React renders the interactive to-do application inside this root element. -->
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Devday home">
+      <span class="brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="m8 8-4 4 4 4m8-8 4 4-4 4m-1-10-2 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <span>devday<span class="brand-period">.</span></span>
+    </a>
+    <span class="topbar-note"><span class="topbar-dot" aria-hidden="true"></span> WEB DEVELOPMENT WORKSPACE</span>
+  </header>
+
+  <div id="root">
+    <p class="boot-state">Getting your day in order…</p>
+  </div>
+
+  <noscript>
+    <p class="noscript-warning">Please enable JavaScript to use your to-do list.</p>
+  </noscript>
+</body>
+</html>
