@@ -15,6 +15,7 @@
   <header class="site-header">
     <a class="brand" href="#" aria-label="Form and Function calculator home">
       <span class="brand-mark" aria-hidden="true">
+        <!-- Inline calculator icon keeps the header independent of external images. -->
         <svg viewBox="0 0 24 24" fill="none">
           <rect x="4" y="3" width="16" height="18" rx="3" stroke="currentColor" stroke-width="1.7"/>
           <path d="M8 7h8M8 12h2m4 0h2M8 16h2m4 0h2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
@@ -28,9 +29,12 @@
   <main class="page-layout">
     <!-- Introduction describing the calculator and its supported arithmetic. -->
     <section class="intro" aria-labelledby="page-title">
+      <!-- Short label and headline establish the calculator's visual hierarchy. -->
       <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span> SIMPLE TOOLS, THOUGHTFULLY MADE</p>
       <h1 id="page-title">Numbers,<br><span>in good order.</span></h1>
       <p class="intro-copy">A focused little calculator for the math that keeps your day moving.</p>
+
+      <!-- Feature summary explains supported operations, precedence, and input methods. -->
       <ul class="feature-list" aria-label="Calculator features">
         <li><span class="feature-check" aria-hidden="true">✓</span> Four essential operations</li>
         <li><span class="feature-check" aria-hidden="true">✓</span> Standard order of operations</li>
@@ -41,41 +45,50 @@
 
     <!-- Calculator display and CSS Grid keypad. -->
     <section class="calculator-card" aria-label="Calculator">
+      <!-- Card header labels the calculator and shows its default ready state. -->
       <div class="calculator-topline">
         <span class="calculator-title">CALCULATOR</span>
         <span class="calculator-mode"><span aria-hidden="true"></span> READY</span>
       </div>
 
+      <!-- Expression preview and live output show the calculation and current value. -->
       <div class="calculator-screen" aria-label="Calculator display">
         <p class="expression-display" id="expression-display">Ready for a calculation</p>
         <output class="main-display" id="main-display" aria-live="polite" aria-atomic="true">0</output>
       </div>
 
+      <!-- Button data attributes let JavaScript identify each action without inline handlers. -->
       <div class="keypad" aria-label="Calculator buttons">
+        <!-- Clear, delete, and divide controls begin the first keypad row. -->
         <button class="key key-clear" type="button" data-action="clear" aria-label="Clear calculator">C</button>
         <button class="key key-delete" type="button" data-action="delete" aria-label="Delete last character">DEL</button>
         <button class="key key-operator" type="button" data-action="operator" data-value="/" aria-label="Divide">÷</button>
 
+        <!-- Number keys and multiplication control. -->
         <button class="key" type="button" data-action="digit" data-value="7">7</button>
         <button class="key" type="button" data-action="digit" data-value="8">8</button>
         <button class="key" type="button" data-action="digit" data-value="9">9</button>
         <button class="key key-operator" type="button" data-action="operator" data-value="*" aria-label="Multiply">×</button>
 
+        <!-- Number keys and subtraction control. -->
         <button class="key" type="button" data-action="digit" data-value="4">4</button>
         <button class="key" type="button" data-action="digit" data-value="5">5</button>
         <button class="key" type="button" data-action="digit" data-value="6">6</button>
         <button class="key key-operator" type="button" data-action="operator" data-value="-" aria-label="Subtract">−</button>
 
+        <!-- Number keys and addition control. -->
         <button class="key" type="button" data-action="digit" data-value="1">1</button>
         <button class="key" type="button" data-action="digit" data-value="2">2</button>
         <button class="key" type="button" data-action="digit" data-value="3">3</button>
         <button class="key key-operator" type="button" data-action="operator" data-value="+" aria-label="Add">+</button>
 
+        <!-- Final row provides zero, decimal input, and the equals action. -->
         <button class="key key-zero" type="button" data-action="digit" data-value="0">0</button>
         <button class="key" type="button" data-action="decimal" aria-label="Decimal point">.</button>
         <button class="key key-equals" type="button" data-action="equals" aria-label="Equals">=</button>
       </div>
 
+      <!-- Keyboard shortcuts are shown as a reminder for desktop users. -->
       <p class="keyboard-hint"><span aria-hidden="true">↵</span> Enter to calculate <span class="hint-divider">·</span> Esc to clear <span class="hint-divider">·</span> Backspace to delete</p>
     </section>
   </main>
