@@ -12,10 +12,12 @@
 }
 
 /* Base page reset, background, and consistent control typography. */
+/* Include padding and borders in each element's declared dimensions. */
 * {
   box-sizing: border-box;
 }
 
+/* Set the page-wide font, colors, minimum size, and soft background. */
 body {
   min-width: 320px;
   min-height: 100vh;
@@ -30,6 +32,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Make buttons use the same typography as the rest of the interface. */
 button {
   font: inherit;
 }
@@ -45,6 +48,7 @@ button {
   border-bottom: 1px solid rgba(32, 44, 67, 0.08);
 }
 
+/* Align the logo icon with the product name. */
 .brand {
   display: inline-flex;
   align-items: center;
@@ -66,6 +70,7 @@ button {
   color: var(--accent-dark);
 }
 
+/* Size the inline logo drawing and highlight the brand punctuation. */
 .brand-mark svg {
   width: 20px;
   height: 20px;
@@ -118,6 +123,7 @@ button {
   box-shadow: 0 0 0 4px rgba(237, 121, 90, 0.12);
 }
 
+/* Emphasize the main heading and accent its second line. */
 .intro h1 {
   margin: 0;
   font-size: clamp(48px, 6vw, 70px);
@@ -130,6 +136,7 @@ button {
   color: var(--accent);
 }
 
+/* Style the supporting description, feature list, and precedence note. */
 .intro-copy {
   max-width: 380px;
   margin: 22px 0 0;
@@ -218,6 +225,7 @@ button {
   background: #65aa81;
 }
 
+/* Give the expression preview and main result a high-contrast display surface. */
 .calculator-screen {
   min-height: 132px;
   display: flex;
@@ -242,6 +250,7 @@ button {
   white-space: nowrap;
 }
 
+/* Keep the current value prominent and visually distinct from errors. */
 .main-display {
   display: block;
   overflow: hidden;
@@ -282,6 +291,7 @@ button {
   -webkit-tap-highlight-color: transparent;
 }
 
+/* Provide hover, pressed, and keyboard-focus feedback for every key. */
 .key:hover {
   transform: translateY(-1px);
   border-color: #dce2ea;
@@ -297,6 +307,7 @@ button {
   outline-offset: 2px;
 }
 
+/* Distinguish the clear and delete actions from numeric input. */
 .key-clear {
   grid-column: span 2;
   border-color: #f8e5df;
@@ -318,6 +329,7 @@ button {
   letter-spacing: 0.04em;
 }
 
+/* Give arithmetic operators a quieter, grouped appearance. */
 .key-operator {
   border-color: #e8edf5;
   background: #eef2f8;
@@ -330,6 +342,7 @@ button {
   background: #e6ebf4;
 }
 
+/* Widen zero and highlight equals as the primary keypad action. */
 .key-zero {
   grid-column: span 2;
 }
@@ -347,6 +360,7 @@ button {
   background: var(--accent-dark);
 }
 
+/* Explain the available keyboard shortcuts below the keypad. */
 .keyboard-hint {
   margin: 17px 0 0;
   color: #929cab;
