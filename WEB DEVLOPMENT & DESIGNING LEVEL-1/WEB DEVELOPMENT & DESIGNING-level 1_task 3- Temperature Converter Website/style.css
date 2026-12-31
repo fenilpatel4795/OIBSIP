@@ -1,0 +1,556 @@
+/* Shared color and typography values used throughout the page. */
+:root {
+  color-scheme: light;
+  --ink: #1d2940;
+  --muted: #7a8497;
+  --accent: #ee795a;
+  --accent-dark: #d85f42;
+  --line: #e8ebf1;
+  --canvas: #f3f5f9;
+  --surface: #ffffff;
+  --font: "Segoe UI", "Helvetica Neue", sans-serif;
+}
+
+/* Base page reset, typography, and form-control font inheritance. */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 50% 20%, rgba(255, 255, 255, 0.92), transparent 58%),
+    var(--canvas);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+/* Brand header, logo mark, and supporting header note. */
+.site-header {
+  width: min(1120px, calc(100% - 64px));
+  height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-inline: auto;
+  border-bottom: 1px solid rgba(29, 41, 64, 0.08);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  font-size: 19px;
+  font-weight: 750;
+  letter-spacing: -0.07em;
+  text-decoration: none;
+}
+
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  background: #fff0eb;
+  color: var(--accent-dark);
+}
+
+.brand-mark svg {
+  width: 20px;
+  height: 20px;
+}
+
+.brand-period {
+  color: var(--accent);
+}
+
+.header-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.header-note-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #72b596;
+  box-shadow: 0 0 0 4px rgba(114, 181, 150, 0.13);
+}
+
+/* Centered content width and introductory heading. */
+.page-content {
+  width: min(1000px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.intro {
+  padding: 66px 0 36px;
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0 0 15px;
+  color: var(--accent-dark);
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 0.19em;
+}
+
+.intro h1 {
+  margin: 0;
+  font-size: clamp(40px, 6vw, 61px);
+  font-weight: 650;
+  letter-spacing: -0.065em;
+  line-height: 1.08;
+}
+
+.intro h1 span {
+  color: var(--accent);
+}
+
+.intro-copy {
+  margin: 17px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+/* Main two-column card containing the input form and conversion results. */
+.converter-card {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  overflow: hidden;
+  border: 1px solid rgba(29, 41, 64, 0.07);
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: 0 22px 65px rgba(35, 48, 75, 0.09), 0 3px 10px rgba(35, 48, 75, 0.03);
+}
+
+.input-panel,
+.results-panel {
+  min-width: 0;
+  padding: 38px 40px;
+}
+
+.input-panel {
+  background: var(--surface);
+}
+
+.results-panel {
+  border-left: 1px solid var(--line);
+  background: #fafbfe;
+}
+
+.panel-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+}
+
+.step-number {
+  width: 29px;
+  height: 29px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: #fff0eb;
+  color: var(--accent-dark);
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 0.02em;
+}
+
+.panel-heading h2 {
+  margin: 1px 0 4px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.panel-heading p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* Input fields, labels, unit selector, and accessible focus states. */
+#converter-form {
+  margin-top: 32px;
+}
+
+.field-group + .field-group {
+  margin-top: 23px;
+}
+
+.field-group label {
+  display: block;
+  margin-bottom: 8px;
+  color: #39465c;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.input-wrap,
+.select-wrap {
+  position: relative;
+}
+
+.input-wrap input,
+.select-wrap select {
+  width: 100%;
+  height: 52px;
+  border: 1px solid #dfe4ed;
+  border-radius: 9px;
+  outline: none;
+  background: #fff;
+  color: var(--ink);
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.input-wrap input {
+  padding: 0 74px 0 15px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.input-wrap input::placeholder {
+  color: #b0b8c5;
+  font-weight: 450;
+}
+
+.input-suffix {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  transform: translateY(-50%);
+  color: #a0a9b7;
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: 0.1em;
+  pointer-events: none;
+}
+
+.select-wrap select {
+  padding: 0 42px 0 14px;
+  appearance: none;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.select-chevron {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  width: 16px;
+  height: 16px;
+  transform: translateY(-50%);
+  color: #788398;
+  pointer-events: none;
+}
+
+.input-wrap input:focus,
+.select-wrap select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(238, 121, 90, 0.13);
+}
+
+.input-wrap input[aria-invalid="true"] {
+  border-color: #d64d4d;
+  box-shadow: 0 0 0 3px rgba(214, 77, 77, 0.1);
+}
+
+.field-help,
+.field-error {
+  margin: 7px 0 0;
+  font-size: 11px;
+}
+
+.field-help {
+  color: #8993a3;
+}
+
+.field-error {
+  color: #bf3e3e;
+}
+
+.field-error[hidden],
+.form-status[hidden] {
+  display: none;
+}
+
+/* Primary action button and conversion status feedback. */
+.convert-button {
+  width: 100%;
+  min-height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 29px;
+  padding: 0 17px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+  transition: background 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+
+.convert-button:hover {
+  transform: translateY(-1px);
+  background: var(--accent-dark);
+  box-shadow: 0 7px 16px rgba(216, 95, 66, 0.18);
+}
+
+.convert-button:active {
+  transform: translateY(0);
+}
+
+.convert-button:focus-visible {
+  outline: 3px solid rgba(238, 121, 90, 0.35);
+  outline-offset: 3px;
+}
+
+.convert-button svg {
+  width: 20px;
+  height: 20px;
+}
+
+.form-status {
+  margin: 12px 0 0;
+  color: #39805d;
+  font-size: 11px;
+}
+
+.form-status.is-error {
+  color: #bf3e3e;
+}
+
+/* Output panel heading and cards for each temperature unit. */
+.results-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.results-icon {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border: 1px solid #e9edf3;
+  border-radius: 10px;
+  background: #fff;
+  color: #8290a4;
+}
+
+.results-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.result-list {
+  display: grid;
+  gap: 9px;
+  margin-top: 25px;
+}
+
+.result-card {
+  min-height: 69px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 13px 16px;
+  border: 1px solid #e9edf3;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.result-unit {
+  color: #8993a3;
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+}
+
+.result-value {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  margin: 0;
+  color: var(--ink);
+  font-size: 23px;
+  font-weight: 650;
+  letter-spacing: -0.055em;
+  font-variant-numeric: tabular-nums;
+}
+
+.result-symbol {
+  color: #8590a2;
+  font-size: 13px;
+  font-weight: 550;
+  letter-spacing: 0;
+}
+
+.result-celsius .result-symbol {
+  color: #d46c50;
+}
+
+.result-fahrenheit .result-symbol {
+  color: #6084c5;
+}
+
+.result-kelvin .result-symbol {
+  color: #8b70bd;
+}
+
+.absolute-zero-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 19px 0 0;
+  color: #7f899a;
+  font-size: 10px;
+}
+
+.note-icon {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border: 1px solid #b4bdca;
+  border-radius: 50%;
+  font-size: 9px;
+  font-style: normal;
+  font-weight: 700;
+}
+
+/* Footer layout and supported-unit labels. */
+.page-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 25px 2px 36px;
+  color: #98a1af;
+  font-size: 10px;
+}
+
+.footer-units {
+  color: #707d91;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+}
+
+.footer-units span {
+  padding-inline: 4px;
+  color: #c0c7d1;
+}
+
+/* Stack the form and result panels on tablet and smaller screens. */
+@media (max-width: 760px) {
+  .site-header {
+    width: calc(100% - 40px);
+    height: 70px;
+  }
+
+  .page-content {
+    width: min(540px, calc(100% - 32px));
+  }
+
+  .intro {
+    padding: 51px 0 29px;
+  }
+
+  .converter-card {
+    grid-template-columns: 1fr;
+  }
+
+  .input-panel,
+  .results-panel {
+    padding: 30px;
+  }
+
+  .results-panel {
+    border-top: 1px solid var(--line);
+    border-left: 0;
+  }
+}
+
+/* Tighten spacing and typography for narrow mobile screens. */
+@media (max-width: 440px) {
+  .site-header {
+    width: calc(100% - 32px);
+  }
+
+  .header-note {
+    gap: 7px;
+    font-size: 10px;
+  }
+
+  .page-content {
+    width: calc(100% - 28px);
+  }
+
+  .intro {
+    padding-top: 43px;
+  }
+
+  .intro h1 {
+    font-size: 43px;
+  }
+
+  .desktop-break {
+    display: none;
+  }
+
+  .intro-copy {
+    max-width: 260px;
+    margin-inline: auto;
+    font-size: 13px;
+  }
+
+  .input-panel,
+  .results-panel {
+    padding: 25px 21px;
+  }
+
+  .panel-heading p {
+    font-size: 11px;
+  }
+
+  .page-footer {
+    font-size: 9px;
+  }
+}
+
+/* Reduce motion for users who request a less animated interface. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
