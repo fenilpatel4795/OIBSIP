@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Page metadata and links to the separate stylesheet and navigation script. -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A tribute to Katherine Johnson, whose mathematical work helped guide the first American journeys into space.">
+  <meta name="theme-color" content="#142b32">
+  <title>Katherine Johnson | The Mathematics of Flight</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- Site header with responsive section navigation. -->
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Katherine Johnson tribute home">
+      <span class="brand-mark" aria-hidden="true">KJ</span>
+      <span class="brand-name">THE QUIET <strong>CALCULUS</strong></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-navigation">
+      <span></span>
+      <span></span>
+    </button>
+    <nav class="primary-nav" id="primary-navigation" aria-label="Main navigation">
+      <a href="#story">Her story</a>
+      <a href="#milestones">Milestones</a>
+      <a href="#legacy">Legacy</a>
+      <a class="nav-source" href="#sources">Sources <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Opening section introduces Katherine Johnson and features her portrait. -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> MATHEMATICIAN · SPACEFLIGHT PIONEER</p>
+          <h1 id="hero-title">Katherine<br><em>Johnson</em></h1>
+          <p class="hero-tagline">The mathematics that helped humanity find its way to space.</p>
+          <p class="hero-description">Before computers guided spacecraft, Katherine Johnson used extraordinary precision, persistence, and insight to chart their paths.</p>
+          <a class="hero-link" href="#story">Discover her story <span aria-hidden="true">↓</span></a>
+        </div>
+
+        <figure class="portrait">
+          <div class="portrait-frame">
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Katherine_Johnson_1983.jpg/960px-Katherine_Johnson_1983.jpg"
+              alt="Mathematician Katherine Johnson, photographed in 1983"
+              width="960"
+              height="1200"
+              fetchpriority="high"
+            >
+            <span class="portrait-index" aria-hidden="true">01 / 03</span>
+          </div>
+          <figcaption>
+            Katherine Johnson, 1983
+            <a href="https://commons.wikimedia.org/wiki/File:Katherine_Johnson_1983.jpg" target="_blank" rel="noreferrer">NASA / Wikimedia Commons</a>
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- Three concise facts anchor the introduction in dates and scale. -->
+      <dl class="hero-facts">
+        <div>
+          <dt>YEARS IN PUBLIC SERVICE</dt>
+          <dd>33<span> years</span></dd>
+        </div>
+        <div>
+          <dt>A LIFE SPANNING</dt>
+          <dd>101<span> years</span></dd>
+        </div>
+        <div>
+          <dt>NASA CAREER</dt>
+          <dd>1953<span> — 1986</span></dd>
+        </div>
+      </dl>
+      <span class="hero-coordinate" aria-hidden="true">37°47′ N &nbsp; 80°18′ W</span>
+    </section>
+
+    <!-- A sourced quotation gives the tribute a distinct editorial pause. -->
+    <section class="quote-section" aria-label="Tribute quote">
+      <div class="quote-inner">
+        <span class="quote-mark" aria-hidden="true">“</span>
+        <blockquote>
+          <p>Her pioneering legacy will never be forgotten.</p>
+          <footer>Jim Bridenstine <span>·</span> NASA Administrator</footer>
+        </blockquote>
+        <span class="quote-year">A LEGACY<br>BEYOND THE NUMBERS</span>
+      </div>
+    </section>
+
+    <!-- Four original biography paragraphs summarize her life and scientific work. -->
+    <section class="story-section section-shell" id="story" aria-labelledby="story-title">
+      <div class="section-heading">
+        <p class="eyebrow eyebrow-dark">A LIFE IN MOTION</p>
+        <h2 id="story-title">A mind that<br><em>mapped the stars.</em></h2>
+      </div>
+      <div class="story-copy">
+        <p class="story-lead">Katherine Johnson’s work connected careful mathematics to some of the boldest journeys of the twentieth century.</p>
+        <p>Born Creola Katherine Coleman in White Sulphur Springs, West Virginia, in 1918, she showed an early gift for numbers. Because local public schooling for Black students ended after eighth grade, her family arranged for her to attend high school in Institute, West Virginia. She began there at just ten years old.</p>
+        <p>Johnson graduated from West Virginia State College in 1937, at eighteen, with degrees in mathematics and French. After teaching, she joined the National Advisory Committee for Aeronautics (NACA) in 1953. Her calculations soon brought her from the computing pool into flight research, where she helped solve the mathematics behind human spaceflight.</p>
+        <p>For Alan Shepard’s 1961 mission, Johnson calculated a trajectory that helped carry the first American into space. Before John Glenn’s 1962 orbital flight, Glenn asked her to verify the electronic computer’s numbers by hand. She later contributed to Apollo 11’s lunar journey and helped develop return procedures for the Apollo 13 crew.</p>
+        <p>Across a 33-year career at NACA and NASA, Johnson worked on the Space Shuttle program and plans for future missions. She retired in 1986, but continued encouraging young people to pursue science and mathematics. In later life, the Presidential Medal of Freedom and the Congressional Gold Medal recognized both her achievements and the doors her work helped open.</p>
+      </div>
+    </section>
+
+    <!-- Ordered timeline presents key life, career, and recognition milestones. -->
+    <section class="timeline-section" id="milestones" aria-labelledby="timeline-title">
+      <div class="timeline-shell">
+        <div class="timeline-intro">
+          <p class="eyebrow">THE FLIGHT PATH</p>
+          <h2 id="timeline-title">Milestones<br><em>in her orbit.</em></h2>
+          <p>From a child counting everything to a mathematician helping guide missions beyond Earth.</p>
+        </div>
+        <ol class="timeline">
+          <li>
+            <time datetime="1918">1918</time>
+            <div><h3>A beginning in West Virginia</h3><p>Born Creola Katherine Coleman in White Sulphur Springs.</p></div>
+          </li>
+          <li>
+            <time datetime="1937">1937</time>
+            <div><h3>Graduates at eighteen</h3><p>Earns degrees in mathematics and French from West Virginia State College.</p></div>
+          </li>
+          <li>
+            <time datetime="1953">1953</time>
+            <div><h3>Joins NACA</h3><p>Begins work as a mathematician at Langley, the research center that later becomes part of NASA.</p></div>
+          </li>
+          <li>
+            <time datetime="1961">1961</time>
+            <div><h3>Charts a path into space</h3><p>Calculates the trajectory for Alan Shepard’s first American spaceflight.</p></div>
+          </li>
+          <li>
+            <time datetime="1962">1962</time>
+            <div><h3>John Glenn asks her to check</h3><p>Verifies the computer’s orbital calculations before Glenn’s Friendship 7 flight.</p></div>
+          </li>
+          <li>
+            <time datetime="1969">1969</time>
+            <div><h3>Calculations for the Moon</h3><p>Contributes to the work supporting Apollo 11’s journey to the lunar surface.</p></div>
+          </li>
+          <li>
+            <time datetime="1986">1986</time>
+            <div><h3>Retires after 33 years</h3><p>Concludes a career spanning NACA and NASA, while continuing to champion STEM education.</p></div>
+          </li>
+          <li>
+            <time datetime="2015">2015–2019</time>
+            <div><h3>National honors</h3><p>Receives the Presidential Medal of Freedom and, later, the Congressional Gold Medal.</p></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Closing reflection connects her technical legacy to future generations. -->
+    <section class="legacy-section" id="legacy" aria-labelledby="legacy-title">
+      <div class="legacy-inner">
+        <p class="eyebrow eyebrow-dark">THE WORK GOES ON</p>
+        <h2 id="legacy-title">The path she calculated<br>became a path <em>for others.</em></h2>
+        <p>Her story is a reminder that discovery depends on people whose skill changes what others believe is possible—and on making sure their names are remembered.</p>
+      </div>
+      <span class="legacy-symbol" aria-hidden="true">∴</span>
+    </section>
+  </main>
+
+  <!-- Research and image credits provide clear paths to the source material. -->
+  <footer class="site-footer" id="sources">
+    <div class="footer-inner">
+      <div>
+        <p class="footer-title">FURTHER READING &amp; IMAGE CREDIT</p>
+        <p>Biographical facts were paraphrased from <a href="https://en.wikipedia.org/wiki/Katherine_Johnson" target="_blank" rel="noreferrer">Wikipedia: Katherine Johnson</a>.</p>
+        <p>Portrait by NASA, shared as public domain via <a href="https://commons.wikimedia.org/wiki/File:Katherine_Johnson_1983.jpg" target="_blank" rel="noreferrer">Wikimedia Commons</a>.</p>
+      </div>
+      <a class="back-to-top" href="#top">BACK TO TOP <span aria-hidden="true">↑</span></a>
+    </div>
+    <p class="copyright-note">A tribute to a life of curiosity, rigor, and possibility.</p>
+  </footer>
+</body>
+</html>
