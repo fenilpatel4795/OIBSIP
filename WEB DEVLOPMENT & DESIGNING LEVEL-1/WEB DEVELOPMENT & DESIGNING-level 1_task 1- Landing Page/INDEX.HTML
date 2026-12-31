@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Page metadata and mobile viewport settings -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Morrow helps you make room for focused, meaningful work.">
+    <title>Morrow — Make room for good work</title>
+
+    <style>
+        /* Shared colors and typography */
+        :root {
+            --ink: #25251f;
+            --muted: #6f7067;
+            --paper: #f8f7f2;
+            --white: #fffefa;
+            --green: #526d52;
+            --green-dark: #3e573f;
+            --lime: #d7e5a5;
+            --line: #e8e7de;
+            --serif: Georgia, "Times New Roman", serif;
+            --sans: "Segoe UI", Arial, sans-serif;
+        }
+
+        /* Predictable sizing prevents padding from causing overflow */
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 85px;
+        }
+
+        body {
+            margin: 0;
+            background: var(--paper);
+            color: var(--ink);
+            font-family: var(--sans);
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            width: min(1120px, calc(100% - 48px));
+            margin-inline: auto;
+        }
+
+        /* Sticky navigation stays available while scrolling */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            border-bottom: 1px solid rgb(37 37 31 / 8%);
+            background: rgb(248 247 242 / 94%);
+            backdrop-filter: blur(12px);
+        }
+
+        .nav {
+            min-height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.2rem;
+            font-weight: 750;
+            letter-spacing: -0.06em;
+        }
+
+        .logo-mark {
+            width: 30px;
+            height: 30px;
+            display: grid;
+            place-items: center;
+            border-radius: 50% 50% 50% 12%;
+            background: var(--green);
+            color: white;
+            font-family: var(--serif);
+            font-size: 1rem;
+            font-weight: 400;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 34px;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        .nav-links a:hover,
+        .footer-links a:hover {
+            color: var(--green-dark);
+        }
+
+        /* Buttons share one style for consistent calls to action */
+        .nav-cta,
+        .button {
+            min-height: 46px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 21px;
+            border-radius: 999px;
+            background: var(--green);
+            color: white;
+            font-size: 0.9rem;
+            font-weight: 650;
+            transition: background 160ms ease, transform 160ms ease;
+        }
+
+        .nav-cta:hover,
+        .button:hover {
+            transform: translateY(-2px);
+            background: var(--green-dark);
+        }
+
+        /* Hero: introductory headline, supporting text, and product preview */
+        .hero {
+            position: relative;
+            overflow: hidden;
+            padding: 94px 0 88px;
+        }
+
+        .hero::before,
+        .hero::after {
+            position: absolute;
+            right: -110px;
+            border: 1px solid #e8e9dc;
+            border-radius: 50%;
+            content: "";
+            pointer-events: none;
+        }
+
+        .hero::before {
+            top: 48px;
+            width: 420px;
+            height: 420px;
+        }
+
+        .hero::after {
+            top: 100px;
+            right: -45px;
+            width: 290px;
+            height: 290px;
+        }
+
+        .hero-grid {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: 1fr 0.92fr;
+            align-items: center;
+            gap: 64px;
+        }
+
+        .eyebrow {
+            margin: 0 0 18px;
+            color: var(--green);
+            font-size: 0.75rem;
+            font-weight: 750;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+        }
+
+        h1,
+        h2 {
+            font-family: var(--serif);
+            font-weight: 400;
+            letter-spacing: -0.055em;
+        }
+
+        h1 {
+            max-width: 590px;
+            margin: 0 0 22px;
+            font-size: clamp(3.2rem, 6vw, 5.4rem);
+            line-height: 0.99;
+        }
+
+        h1 em {
+            color: var(--green);
+            font-weight: 400;
+        }
+
+        .hero-copy {
+            max-width: 475px;
+            margin: 0 0 30px;
+            color: var(--muted);
+            font-size: 1.08rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .text-link {
+            font-size: 0.9rem;
+            font-weight: 650;
+        }
+
+        .text-link span {
+            color: var(--green);
+        }
+
+        /* Decorative planner card acts as a static product mockup */
+        .dashboard-wrap {
+            padding: 22px;
+            border: 1px solid #e7e6dc;
+            border-radius: 28px;
+            background: #efefe6;
+            box-shadow: 0 24px 70px rgb(46 51 35 / 10%);
+            transform: rotate(1.5deg);
+        }
+
+        .dashboard {
+            min-height: 360px;
+            padding: 22px;
+            border: 1px solid #ebeae2;
+            border-radius: 18px;
+            background: var(--white);
+        }
+
+        .dashboard-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 17px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .dashboard-title {
+            margin: 0;
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        .avatar {
+            width: 30px;
+            height: 30px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: var(--lime);
+            color: var(--green-dark);
+            font-size: 0.7rem;
+            font-weight: 750;
+        }
+
+        .today-label {
+            margin: 20px 0 3px;
+            color: var(--muted);
+            font-size: 0.75rem;
+        }
+
+        .dashboard h3 {
+            margin: 0 0 18px;
+            font-family: var(--serif);
+            font-size: 1.55rem;
+            font-weight: 400;
+            letter-spacing: -0.04em;
+        }
+
+        .task {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 10px;
+            padding: 12px;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+        }
+
+        .task-check {
+            width: 18px;
+            height: 18px;
+            flex: 0 0 18px;
+            border: 1px solid #aeb8a1;
+            border-radius: 50%;
+        }
+
+        .task-check.done {
+            border-color: var(--green);
+            background: var(--green);
+            box-shadow: inset 0 0 0 4px white;
+        }
+
+        .task-text {
+            flex: 1;
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+
+        .task-time {
+            color: var(--muted);
+            font-size: 0.7rem;
+        }
+
+        .focus-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 16px;
+            padding: 15px;
+            border-radius: 13px;
+            background: #eff2e7;
+        }
+
+        .focus-card p {
+            margin: 0;
+            font-size: 0.73rem;
+        }
+
+        .focus-card strong {
+            display: block;
+            font-size: 0.82rem;
+        }
+
+        .focus-time {
+            color: var(--green-dark);
+            font-family: var(--serif);
+            font-size: 1.35rem;
+        }
+
+        /* Reusable spacing and centered section heading */
+        .section {
+            padding: 92px 0;
+        }
+
+        .section-heading {
+            max-width: 590px;
+            margin: 0 auto 46px;
+            text-align: center;
+        }
+
+        .section-heading h2 {
+            margin: 0 0 14px;
+            font-size: clamp(2.4rem, 4vw, 3.5rem);
+            line-height: 1.05;
+        }
+
+        .section-heading > p:last-child {
+            margin: 0;
+            color: var(--muted);
+        }
+
+        /* Three feature cards use CSS Grid on wider screens */
+        .features {
+            border-top: 1px solid var(--line);
+            background: var(--white);
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .feature-card {
+            padding: 27px;
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            background: white;
+        }
+
+        .feature-icon {
+            width: 43px;
+            height: 43px;
+            display: grid;
+            place-items: center;
+            margin-bottom: 22px;
+            border-radius: 13px;
+            background: #eff2e7;
+            color: var(--green-dark);
+            font-size: 1.1rem;
+        }
+
+        .feature-card h3 {
+            margin: 0 0 9px;
+            font-family: var(--serif);
+            font-size: 1.35rem;
+            font-weight: 400;
+        }
+
+        .feature-card p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        /* Testimonial band contrasts with the light background */
+        .quote-section {
+            padding: 82px 0;
+            background: var(--green);
+            color: white;
+            text-align: center;
+        }
+
+        .quote-mark {
+            margin: 0 0 8px;
+            color: var(--lime);
+            font-family: var(--serif);
+            font-size: 3.5rem;
+            line-height: 1;
+        }
+
+        blockquote {
+            max-width: 780px;
+            margin: 0 auto 22px;
+            font-family: var(--serif);
+            font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+            line-height: 1.2;
+        }
+
+        .quote-credit {
+            margin: 0;
+            color: #e0e9d8;
+            font-size: 0.85rem;
+        }
+
+        /* Final contact call to action */
+        .cta-section {
+            padding: 84px 0;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            margin: 0 0 15px;
+            font-size: clamp(2.3rem, 4vw, 3.5rem);
+            line-height: 1.05;
+        }
+
+        .cta-section p:not(.eyebrow) {
+            margin: 0 0 25px;
+            color: var(--muted);
+        }
+
+        /* Footer includes placeholder contact and social links */
+        .site-footer {
+            padding: 30px 0;
+            border-top: 1px solid var(--line);
+        }
+
+        .footer-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .copyright {
+            margin: 0;
+            color: var(--muted);
+            font-size: 0.8rem;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 22px;
+            color: var(--muted);
+            font-size: 0.85rem;
+        }
+
+        /* Tablet layout: stack hero and feature cards */
+        @media (max-width: 780px) {
+            .hero {
+                padding: 68px 0;
+            }
+
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 46px;
+            }
+
+            .dashboard-wrap {
+                width: min(100%, 520px);
+                margin-inline: auto;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Mobile layout: compact navigation and spacing */
+        @media (max-width: 520px) {
+            .container {
+                width: min(100% - 32px, 1120px);
+            }
+
+            .nav {
+                min-height: 68px;
+                flex-wrap: wrap;
+                gap: 12px;
+                padding: 12px 0;
+            }
+
+            .nav-links {
+                order: 3;
+                width: 100%;
+                justify-content: space-between;
+                gap: 12px;
+                padding-top: 5px;
+                font-size: 0.82rem;
+            }
+
+            .nav-cta {
+                min-height: 39px;
+                padding-inline: 15px;
+                font-size: 0.82rem;
+            }
+
+            html {
+                scroll-padding-top: 112px;
+            }
+
+            .hero {
+                padding: 54px 0 62px;
+            }
+
+            h1 {
+                font-size: clamp(3rem, 15vw, 4.3rem);
+            }
+
+            .dashboard-wrap {
+                padding: 12px;
+                border-radius: 20px;
+            }
+
+            .dashboard {
+                min-height: auto;
+                padding: 17px;
+            }
+
+            .task {
+                gap: 8px;
+                padding: 10px 8px;
+            }
+
+            .task-text {
+                font-size: 0.72rem;
+            }
+
+            .section {
+                padding: 68px 0;
+            }
+
+            .footer-inner {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+
+        /* Respect visitors who prefer reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sticky header with links to page sections -->
+    <header class="site-header">
+        <nav class="nav container" aria-label="Main navigation">
+            <a class="logo" href="#home" aria-label="Morrow home">
+                <span class="logo-mark" aria-hidden="true">m</span>
+                morrow
+            </a>
+            <div class="nav-links">
+                <a href="#features">Features</a>
+                <a href="#story">Our approach</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <a class="nav-cta" href="#contact">Get started</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero section: product introduction and planner preview -->
+        <section class="hero" id="home">
+            <div class="hero-grid container">
+                <div>
+                    <p class="eyebrow">A calmer way to work</p>
+                    <h1>Make room for <em>good work.</em></h1>
+                    <p class="hero-copy">
+                        Morrow helps you find your focus, plan with intention, and end the day feeling good about what you did.
+                    </p>
+                    <div class="hero-actions">
+                        <a class="button" href="#contact">Find your focus <span aria-hidden="true">&nbsp;→</span></a>
+                        <a class="text-link" href="#features">Explore Morrow <span aria-hidden="true">↓</span></a>
+                    </div>
+                </div>
+
+                <div class="dashboard-wrap" aria-label="Preview of the Morrow daily planner">
+                    <div class="dashboard">
+                        <div class="dashboard-top">
+                            <p class="dashboard-title">Your day, gently planned</p>
+                            <span class="avatar" aria-label="Profile">A</span>
+                        </div>
+                        <p class="today-label">MONDAY, OCTOBER 14</p>
+                        <h3>A little progress goes a long way.</h3>
+                        <div class="task">
+                            <span class="task-check done" aria-hidden="true"></span>
+                            <span class="task-text">Review project notes</span>
+                            <span class="task-time">9:00</span>
+                        </div>
+                        <div class="task">
+                            <span class="task-check" aria-hidden="true"></span>
+                            <span class="task-text">Create a first draft</span>
+                            <span class="task-time">10:30</span>
+                        </div>
+                        <div class="task">
+                            <span class="task-check" aria-hidden="true"></span>
+                            <span class="task-text">Take a proper lunch break</span>
+                            <span class="task-time">12:30</span>
+                        </div>
+                        <div class="focus-card">
+                            <p><strong>Focus session</strong>One thing at a time.</p>
+                            <span class="focus-time">25:00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features section: three benefits of the product -->
+        <section class="section features" id="features">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="eyebrow">Less noise, more meaning</p>
+                    <h2>Your best work has room to breathe.</h2>
+                    <p>Simple tools to help you work with your energy, not against it.</p>
+                </div>
+                <div class="feature-grid">
+                    <article class="feature-card">
+                        <div class="feature-icon" aria-hidden="true">✦</div>
+                        <h3>Choose what matters</h3>
+                        <p>Bring your priorities into focus with a clear, flexible plan for the day ahead.</p>
+                    </article>
+                    <article class="feature-card">
+                        <div class="feature-icon" aria-hidden="true">◷</div>
+                        <h3>Find your rhythm</h3>
+                        <p>Make space for focused sessions and the breaks that keep good ideas coming.</p>
+                    </article>
+                    <article class="feature-card">
+                        <div class="feature-icon" aria-hidden="true">↗</div>
+                        <h3>Notice your progress</h3>
+                        <p>Celebrate small wins and build a more thoughtful, sustainable work routine.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Brand story and testimonial-style quote -->
+        <section class="quote-section" id="story">
+            <div class="container">
+                <p class="quote-mark" aria-hidden="true">“</p>
+                <blockquote>
+                    The goal isn’t to do more. It’s to make the work you do feel more like your own.
+                </blockquote>
+                <p class="quote-credit">A gentler philosophy for your everyday work</p>
+            </div>
+        </section>
+
+        <!-- Contact call to action -->
+        <section class="cta-section" id="contact">
+            <div class="container">
+                <p class="eyebrow">Start where you are</p>
+                <h2>Make tomorrow a little more yours.</h2>
+                <p>Get in touch to learn more about making room for focused work.</p>
+                <a class="button" href="mailto:hello@morrow.example">Say hello <span aria-hidden="true">&nbsp;→</span></a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer with placeholder email and social links -->
+    <footer class="site-footer">
+        <div class="footer-inner container">
+            <a class="logo" href="#home">
+                <span class="logo-mark" aria-hidden="true">m</span>
+                morrow
+            </a>
+            <p class="copyright">© 2026 Morrow. Made for better workdays.</p>
+            <div class="footer-links">
+                <a href="mailto:hello@morrow.example">Email</a>
+                <a href="https://www.instagram.com/" target="_blank" rel="noreferrer">Instagram</a>
+                <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
