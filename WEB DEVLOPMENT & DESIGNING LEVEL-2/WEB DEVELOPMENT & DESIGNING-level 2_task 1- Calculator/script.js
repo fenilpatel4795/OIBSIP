@@ -12,6 +12,7 @@ let awaitingOperand = false;
 let hasEvaluated = false;
 let errorMessage = "";
 
+// Group large results and limit displayed decimal places.
 const numberFormatter = new Intl.NumberFormat("en-US", {
   maximumFractionDigits: 10
 });
@@ -36,6 +37,7 @@ function formatToken(token) {
 function renderDisplay() {
   mainDisplay.classList.toggle("is-error", Boolean(errorMessage));
 
+  // Show the error in the main display and keep the attempted expression visible.
   if (errorMessage) {
     mainDisplay.textContent = errorMessage;
     expressionDisplay.textContent = expressionTokens.map(formatToken).join(" ");
@@ -46,6 +48,7 @@ function renderDisplay() {
     ? numberFormatter.format(parseFloat(currentEntry))
     : currentEntry;
 
+  // Use a helpful prompt until the user enters a value or selects an operator.
   if (expressionTokens.length === 0 && currentEntry === "0" && !hasEvaluated) {
     expressionDisplay.textContent = "Ready for a calculation";
     return;
@@ -83,6 +86,7 @@ function startNewEntry() {
 function enterDigit(digit) {
   startNewEntry();
 
+  // Begin a fresh operand after an operator; otherwise extend the active number.
   if (awaitingOperand) {
     currentEntry = digit;
     awaitingOperand = false;
@@ -120,6 +124,7 @@ function enterOperator(operator) {
     hasEvaluated = false;
   }
 
+  // Replace an unfinished operator; otherwise commit the current number first.
   if (awaitingOperand) {
     expressionTokens[expressionTokens.length - 1] = operator;
   } else {
@@ -137,11 +142,13 @@ function deleteLastCharacter() {
     return;
   }
 
+  // A completed result becomes a new editable number when backspace is pressed.
   if (hasEvaluated) {
     expressionTokens = [];
     hasEvaluated = false;
   }
 
+  // Remove an operator and its stored left operand, or shorten the current entry.
   if (awaitingOperand) {
     expressionTokens.pop();
     expressionTokens.pop();
@@ -160,6 +167,7 @@ function deleteLastCharacter() {
 
 // Apply multiplication and division immediately to preserve normal precedence.
 function evaluateExpression(tokens) {
+  // Store additive terms while reducing each multiplication or division in order.
   const values = [parseFloat(tokens[0])];
   const additiveOperators = [];
 
@@ -197,6 +205,7 @@ function evaluateExpression(tokens) {
     }
   }
 
+  // Reduce the remaining addition and subtraction from left to right.
   let result = values[0];
   for (let index = 0; index < additiveOperators.length; index += 1) {
     switch (additiveOperators[index]) {
@@ -220,6 +229,7 @@ function evaluateExpression(tokens) {
 
 // Evaluate the current expression and show a useful message for invalid results.
 function calculateResult() {
+  // Ignore incomplete expressions and repeated equals presses.
   if (hasEvaluated || awaitingOperand || expressionTokens.length === 0) {
     return;
   }
@@ -242,6 +252,7 @@ function calculateResult() {
 
 // Route button and keyboard actions through the same calculator operations.
 function performAction(action, value) {
+  // Use one action dispatcher so mouse and keyboard input behave consistently.
   switch (action) {
     case "digit":
       enterDigit(value);
@@ -275,6 +286,7 @@ calculatorButtons.forEach((button) => {
 
 // Support standard calculator keys, Enter, Escape, and Backspace from the keyboard.
 document.addEventListener("keydown", (event) => {
+  // Leave browser and assistive-technology shortcuts untouched.
   if (event.altKey || event.ctrlKey || event.metaKey) {
     return;
   }
@@ -285,6 +297,7 @@ document.addEventListener("keydown", (event) => {
     return;
   }
 
+  // Map printable operators and common control keys to calculator actions.
   const keyboardActions = {
     ".": ["decimal"],
     "+": ["operator", "+"],
