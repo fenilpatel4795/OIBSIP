@@ -1,0 +1,91 @@
+FIRECRUST PIZZA PLATFORM — LOCAL RUN GUIDE
+=========================================
+
+Project layout
+--------------
+- frontend\  React + Vite customer storefront and admin dashboard
+- backend\   Express API, MongoDB models, authentication, payments, and alerts
+
+Prerequisites
+-------------
+- Node.js 20.19 or newer and npm
+- MongoDB replica set (MongoDB Atlas is suitable; transactions need a replica set)
+- Razorpay test keys for real checkout, or use the explicit mock test payment
+- SMTP credentials for delivered email; in development links are printed in the API terminal
+
+1. Configure the backend
+------------------------
+Open PowerShell in this folder and run:
+
+   Copy-Item .\backend\.env.example .\backend\.env
+
+Edit backend\.env and set:
+- MONGODB_URI to your MongoDB replica-set connection string
+- JWT_SECRET to a random secret of at least 32 characters
+- ADMIN_EMAIL and ADMIN_PASSWORD for the separate administrator account
+- FRONTEND_URL=http://localhost:5173
+
+For a real Razorpay test checkout set PAYMENT_MODE=razorpay and add
+RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET from Razorpay test mode.
+To use the local “Success — confirm test order” button, keep PAYMENT_MODE=mock.
+
+2. Install dependencies
+-----------------------
+Run these from the project folder:
+
+   npm.cmd --prefix .\backend install
+   npm.cmd --prefix .\frontend install
+
+3. Start the backend
+--------------------
+Open a PowerShell terminal in the backend folder:
+
+   node .\node_modules\nodemon\bin\nodemon.js src\server.js
+
+The API listens at http://localhost:4000. On first start it creates the
+inventory defaults and admin account from ADMIN_EMAIL / ADMIN_PASSWORD.
+
+4. Start the React frontend
+---------------------------
+Open another PowerShell terminal in the frontend folder:
+
+   node .\node_modules\vite\bin\vite.js
+
+Open http://localhost:5173. To make the production build, run:
+
+   node .\node_modules\vite\bin\vite.js build
+
+The direct Node commands above avoid Windows command-shim issues with the
+ampersand in this project folder’s name.
+
+5. Email settings and operations
+--------------------------------
+Set SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASSWORD, MAIL_FROM, and
+ADMIN_ALERT_EMAIL to send verification, password-reset, and low-stock emails.
+If SMTP is not configured in development, one-time links are printed in the
+backend terminal. The inventory low-stock job runs every five minutes.
+
+The admin login is separate from customer registration. Customers must verify
+their email before signing in. Orders are priced from the backend catalog;
+inventory is decremented only after a payment is confirmed. The customer page
+polls order progress every eight seconds.
+
+Production frontend build and focused backend tests:
+
+   cd backend
+   npm.cmd test
+
+   cd ..\frontend
+   node .\node_modules\vite\bin\vite.js build
+
+Production deployment must use HTTPS, MongoDB replica-set transactions, SMTP,
+Razorpay credentials, and a verified webhook/payment status strategy. Never
+commit .env files or real payment/email credentials.
+
+References used
+---------------
+- MDN HTML form validation: https://developer.mozilla.org/en-US/docs/Web/HTML/Constraint_validation
+- Razorpay Standard Checkout: https://razorpay.com/docs/payments/payment-gateway/web-integration/standard/integration-steps/
+- Nodemailer documentation: https://nodemailer.com/
+- node-cron quickstart: https://nodecron.com/getting-started.html
+- MERN tutorial search: https://www.youtube.com/results?search_query=MERN+stack+full+project+tutorial+2024
