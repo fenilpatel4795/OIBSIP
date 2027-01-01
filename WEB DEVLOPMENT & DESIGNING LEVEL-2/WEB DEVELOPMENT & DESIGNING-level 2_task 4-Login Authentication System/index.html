@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Page metadata and links to the shared client-side auth files. -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sign in to your Devday web development workspace.">
+  <meta name="theme-color" content="#f3f5f8">
+  <title>Sign in | Devday</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="auth-core.js" defer></script>
+  <script src="auth.js" defer></script>
+</head>
+<body class="auth-page" data-auth-mode="login">
+  <!-- Shared brand header for the login and registration pages. -->
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Devday sign in">
+      <span class="brand-icon" aria-hidden="true">&lt;/&gt;</span>
+      <span>devday<span class="brand-period">.</span></span>
+    </a>
+    <a class="header-link" href="register.html">Create account <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main class="auth-layout">
+    <!-- Development-themed welcome panel and non-interactive code illustration. -->
+    <section class="auth-intro" aria-labelledby="intro-title">
+      <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> YOUR DEVELOPMENT WORKSPACE</p>
+      <h1 id="intro-title">Make space for<br>your next <em>big idea.</em></h1>
+      <p class="intro-copy">Keep your projects moving with a calmer way to plan, build, and ship.</p>
+      <div class="code-note" aria-label="A small reminder for your next build">
+        <span class="code-line"><span>01</span> const <b>nextStep</b> = "keep going";</span>
+        <span class="code-line"><span>02</span> <b>build</b>(nextStep);</span>
+        <span class="code-cursor" aria-hidden="true"></span>
+      </div>
+      <div class="intro-footnote"><span aria-hidden="true">✳</span> A focused space for the work you care about.</div>
+    </section>
+
+    <!-- Login form with visible feedback and password visibility control. -->
+    <section class="auth-card" aria-labelledby="form-title">
+      <div class="card-heading">
+        <span class="card-symbol" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8v-1a7 7 0 0 1 14 0v1H5Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <p class="card-eyebrow">WELCOME BACK</p>
+        <h2 id="form-title">Sign in</h2>
+        <p class="card-copy">Good to have you back. Let’s pick up where you left off.</p>
+      </div>
+
+      <form class="auth-form" id="auth-form" novalidate>
+        <label for="email">Email address</label>
+        <input id="email" name="email" type="email" autocomplete="username" maxlength="254" placeholder="you@example.com" required>
+
+        <div class="password-label-row">
+          <label for="password">Password</label>
+        </div>
+        <div class="password-field">
+          <input id="password" name="password" type="password" autocomplete="current-password" maxlength="128" placeholder="Enter your password" required>
+          <button class="password-toggle" type="button" aria-label="Show password" aria-pressed="false">Show</button>
+        </div>
+
+        <p class="form-message" id="form-message" role="alert" hidden></p>
+        <button class="submit-button" type="submit">
+          <span>Sign in to workspace</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </form>
+
+      <p class="switch-auth">New to Devday? <a href="register.html">Create an account</a></p>
+      <p class="security-note">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M5 8V6a5 5 0 0 1 10 0v2m-11 0h12v9H4V8Zm6 4v2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Demo only: account records stay in this browser.
+      </p>
+    </section>
+  </main>
+
+  <!-- Small footer identifies this front-end-only demonstration. -->
+  <footer class="page-footer">
+    <span>DEVDAY <span aria-hidden="true">·</span> BUILD WITH INTENTION</span>
+    <span>Client-side demo</span>
+  </footer>
+</body>
+</html>
