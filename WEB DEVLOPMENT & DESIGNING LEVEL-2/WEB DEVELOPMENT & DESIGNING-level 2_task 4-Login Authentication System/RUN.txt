@@ -1,0 +1,51 @@
+DEVDAY CLIENT-SIDE AUTHENTICATION DEMO
+======================================
+
+This version uses only HTML, CSS, JavaScript, and browser storage.
+No npm install, Node server, or external library is required.
+
+Run with Python (recommended)
+-----------------------------
+1. Open a terminal in this project folder.
+2. Start a local static web server:
+
+   py -m http.server 5500
+
+   If the py command is not available, use:
+
+   python -m http.server 5500
+
+3. Open this page:
+
+   http://localhost:5500/
+
+Press Ctrl+C in the terminal to stop the server.
+
+Files
+-----
+- index.html       Sign-in page
+- register.html    Account registration page
+- dashboard.html   Dashboard guarded by the current tab's demo session
+- style.css        Shared responsive visual design
+- auth-core.js     Browser account storage and PBKDF2 password hashing
+- auth.js          Registration, login, validation, and password visibility
+- dashboard.js     Session check and logout action
+
+Storage
+-------
+- Account records (email, random salt, PBKDF2 hash, and creation date) are stored
+  in localStorage under "devday.client-auth.users.v1".
+- The signed-in marker is stored in sessionStorage for the current browser tab.
+- To clear this demo's accounts, open browser developer tools on localhost and run:
+
+  localStorage.removeItem("devday.client-auth.users.v1")
+  sessionStorage.removeItem("devday.client-auth.session.v1")
+
+Important security limitation
+-----------------------------
+This is a front-end learning demo, not production authentication. A browser user
+can inspect or modify localStorage/sessionStorage and bypass the dashboard check.
+PBKDF2 with a unique random salt avoids storing a plaintext password, but it does
+not make client-side authentication secure. Do not use real or reused passwords.
+Real access control requires a trusted server, secure session cookies, and a
+server-side account store.
